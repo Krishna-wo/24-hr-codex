@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Flood & Road Blockage Reporting</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <h1>Community Alert</h1>
+    <button data-view="map" class="nav-btn active">Map</button>
+    <button data-view="report" class="nav-btn">Report</button>
+    <button data-view="dashboard" class="nav-btn">Dashboard</button>
+  </aside>
+
+  <main>
+    <section id="map-view" class="view active">
+      <div class="search-wrap">
+        <input id="search-input" type="text" placeholder="Search location..." />
+        <button id="search-btn">Search</button>
+        <button id="locate-btn">My Location</button>
+      </div>
+      <div id="map"></div>
+    </section>
+
+    <section id="report-view" class="view">
+      <form id="report-form" class="panel">
+        <h2>Report Incident</h2>
+        <div id="picker-map"></div>
+        <div class="coords"><span id="coords-label">No location selected</span></div>
+        <select name="type" required>
+          <option value="">Incident type</option>
+          <option>Flood</option>
+          <option>Landslide</option>
+          <option>Road Block</option>
+          <option>Bridge Damage</option>
+        </select>
+        <select name="severity" required>
+          <option>Low</option>
+          <option>Medium</option>
+          <option>Critical</option>
+        </select>
+        <textarea name="description" required placeholder="Description"></textarea>
+        <input type="file" id="photo" accept="image/*" />
+        <button type="submit">Submit</button>
+      </form>
+    </section>
+
+    <section id="dashboard-view" class="view">
+      <div class="stats">
+        <div class="card"><h3>Total</h3><p id="total-count">0</p></div>
+        <div class="card"><h3>Critical</h3><p id="critical-count">0</p></div>
+        <div class="card"><h3>Avg Response (min)</h3><p id="avg-response">0</p></div>
+      </div>
+      <div id="incident-list" class="list"></div>
+    </section>
+  </main>
+
+  <div id="incident-modal" class="modal hidden">
+    <div class="modal-content" id="modal-content"></div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
